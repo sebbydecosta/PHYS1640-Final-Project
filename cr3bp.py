@@ -8,7 +8,7 @@ State s = [x, y, vx, vy].
 import numpy as np
 from scipy.integrate import solve_ivp
 
-MU = 0.01215  # Earth-Moon; try 9.5e-4 (Sun-Jupiter) for Trojan/tadpole orbits
+MU = 0.01215  # Earth-Moon
 
 
 def rhs(t, s, mu=MU):
