@@ -1,0 +1,5 @@
+# run_all.py working files
+previous_runs/
+logs/
+run_all_state.json
+__pycache__/
