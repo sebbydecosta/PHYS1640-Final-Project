@@ -25,6 +25,7 @@ import argparse, datetime as dt, fnmatch, glob, json, os, platform, shutil, subp
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 LOGS, ARCHIVE, MANIFEST, STATE = "logs", "previous_runs", "run_manifest.json", "run_all_state.json"
+HEARTBEAT = 300          # seconds between "still running" lines during long commands
 
 def py(*args):
     return [sys.executable, *map(str, args)]
@@ -115,8 +116,10 @@ def environment():
     try:
         env["git_commit"] = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True,
                                            timeout=10).stdout.strip() or None
+        # "dirty" = uncommitted changes to code or pins only (regenerated figures and data don't count)
         dirty = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True, timeout=10).stdout
-        env["git_dirty"] = bool(dirty.strip()) if env["git_commit"] else None
+        changed = [l[3:].strip() for l in dirty.splitlines() if l.strip()]
+        env["git_dirty"] = any(f.endswith(".py") or f == "requirements.txt" for f in changed) if env["git_commit"] else None
     except Exception:
         env["git_commit"] = env["git_dirty"] = None
     return env
@@ -204,6 +207,11 @@ def main():
             for c in s["cmds"]: print("  $ " + " ".join(os.path.basename(c[0]) if i == 0 else c[i] for i in range(len(c))))
         return
     if not todo: return
+    scripts = sorted({c[1] for n in todo for c in BY_NAME[n]["cmds"]})
+    absent = [f for f in scripts if not os.path.exists(f)]
+    if absent:
+        sys.exit("These scripts are missing from this folder, so the run would fail partway:\n   "
+                 + "\n   ".join(absent) + "\nAdd them (latest versions) and try again.")
 
     stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
     os.makedirs(LOGS, exist_ok=True)
@@ -236,8 +244,13 @@ def main():
             for c in s["cmds"]:
                 label = " ".join(c[1:]); print(f"   $ python {label}", flush=True)
                 fh.write(f"$ python {label}\n"); fh.flush()
-                t0 = time.time()
-                p = subprocess.run(c, cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT)
+                t0 = time.time(); next_beat = t0 + HEARTBEAT
+                p = subprocess.Popen(c, cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT)
+                while p.poll() is None:          # periodic terminal output keeps cloud IDEs (e.g. Codespaces) from idling out
+                    time.sleep(1)
+                    if time.time() >= next_beat:
+                        print(f"     ... still running ({(time.time()-t0)/60:.0f} min so far)", flush=True)
+                        next_beat += HEARTBEAT
                 fh.write(f"[exit {p.returncode}, {time.time()-t0:.0f}s]\n\n"); fh.flush()
                 if p.returncode != 0:
                     print(f"\nFAILED: python {label} (exit {p.returncode}). Last lines of {log}:")
@@ -248,6 +261,12 @@ def main():
                     print("Fix the problem, then rerun with --resume to continue from this step.")
                     sys.exit(1)
         made = [f for f in files_for(s["outputs"]) if os.path.getmtime(f) >= t_start - 1]
+        if s["outputs"] and not made:
+            print(f"\nFAILED: step '{name}' finished but wrote none of its expected data files ({', '.join(s['outputs'])}).\n"
+                  f"Later steps need them. The script may be an older version; check it against the latest copy.")
+            rec.update(status="no data written", seconds=round(time.time()-t_start))
+            run["steps"].append(rec); save_json(MANIFEST, manifest); save_json(STATE, state)
+            sys.exit(1)
         for f in made:
             save_json(f + ".meta.json", {"file": f, "step": name, "commands": rec["commands"],
                                          "created": dt.datetime.fromtimestamp(os.path.getmtime(f)).isoformat(timespec="seconds"),

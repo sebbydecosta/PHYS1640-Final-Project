@@ -1,14 +1,13 @@
 """
-Base equations for the planar circular restricted three-body problem (CR3BP).
+cr3bp.py -- starter code: planar circular restricted three-body problem (CR3BP).
 
 Dimensionless rotating frame: primaries m1 = 1-mu at (-mu, 0), m2 = mu at (1-mu, 0).
 State s = [x, y, vx, vy].
 """
-
 import numpy as np
 from scipy.integrate import solve_ivp
 
-MU = 0.01215  # Earth-Moon
+MU = 0.01215  # Earth-Moon; try 9.5e-4 (Sun-Jupiter) for Trojan/tadpole orbits
 
 
 def rhs(t, s, mu=MU):
@@ -81,7 +80,7 @@ def lyapunov(s0, t_end, d0=1e-6, mu=MU, renorm_dt=0.5):
 
 
 if __name__ == "__main__":
-    #Jacobi drift vs step size for one orbit
+    # Quick sanity check: Jacobi drift vs step size for one orbit
     s0 = np.array([0.8, 0.0, 0.0, 0.5])
     print("C(0) =", jacobi(s0))
     for dt in [1e-2, 5e-3, 2.5e-3, 1.25e-3]:
