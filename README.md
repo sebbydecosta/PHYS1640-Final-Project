@@ -6,8 +6,8 @@ how numerical error, orbit type, and chaos relate: error scaling of RK4 vs. adap
 (via conservation of the Jacobi constant), regular vs. chaotic trajectories, finite-time
 Lyapunov exponents, and where chaos sets in along the tadpole–horseshoe family.
 
-> **Paper:** _link or citation to the final paper goes here_
-> **Code release:** _link to the tagged GitHub release goes here_
+> **Paper:** https://www.overleaf.com/project/6b132570138a1e6f4c04b4cd/share#5d7c0fe4f6c8ced683980eb317c40e0087970933c6a244a2
+> **Code release:** v1.0
 
 ## Contents
 
