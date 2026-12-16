@@ -1,0 +1,591 @@
+{
+  "runs": [
+    {
+      "started": "2026-12-14T22:38:32",
+      "environment": {
+        "python": "3.14.2",
+        "implementation": "CPython",
+        "platform": "Linux-6.8.0-1070-azure-x86_64-with-glibc2.39",
+        "machine": "x86_64",
+        "numpy": "2.5.3",
+        "scipy": "1.18.1",
+        "matplotlib": "3.11.2",
+        "git_commit": "b063ac8e76d97ae7b12b1c1fbef0559e059f9300",
+        "git_dirty": false
+      },
+      "args": {
+        "list": false,
+        "dry_run": false,
+        "only": "trajectories",
+        "skip": null,
+        "from_step": null,
+        "resume": false
+      },
+      "steps": [
+        {
+          "name": "trajectories",
+          "started": "2026-12-14T22:38:32",
+          "commands": [
+            "make_figures.py"
+          ],
+          "status": "ok",
+          "seconds": 51,
+          "data_files": [],
+          "figures": [
+            "fig_trajectories.png",
+            "fig_divergence.png"
+          ]
+        }
+      ],
+      "finished": "2026-12-14T22:39:22"
+    },
+    {
+      "started": "2026-12-15T01:25:10",
+      "environment": {
+        "python": "3.14.2",
+        "implementation": "CPython",
+        "platform": "Linux-6.8.0-1070-azure-x86_64-with-glibc2.39",
+        "machine": "x86_64",
+        "numpy": "2.5.3",
+        "scipy": "1.18.1",
+        "matplotlib": "3.11.2",
+        "git_commit": "b063ac8e76d97ae7b12b1c1fbef0559e059f9300",
+        "git_dirty": true
+      },
+      "args": {
+        "list": false,
+        "dry_run": false,
+        "only": null,
+        "skip": null,
+        "from_step": null,
+        "resume": false
+      },
+      "steps": [
+        {
+          "name": "trajectories",
+          "started": "2026-12-15T01:25:10",
+          "commands": [
+            "make_figures.py"
+          ],
+          "status": "ok",
+          "seconds": 54,
+          "data_files": [],
+          "figures": [
+            "fig_trajectories.png",
+            "fig_divergence.png"
+          ]
+        },
+        {
+          "name": "error_scaling",
+          "started": "2026-12-15T01:26:03",
+          "commands": [
+            "error_scaling_run.py tadpole",
+            "error_scaling_run.py chaotic",
+            "fig_error_scaling.py"
+          ],
+          "status": "ok",
+          "seconds": 15,
+          "data_files": [
+            "errscale_chaotic.npz",
+            "errscale_tadpole.npz"
+          ],
+          "figures": [
+            "fig_error_scaling.png"
+          ]
+        },
+        {
+          "name": "horseshoe_long",
+          "started": "2026-12-15T01:26:18",
+          "commands": [
+            "horseshoe_long.py"
+          ],
+          "status": "ok",
+          "seconds": 488,
+          "data_files": [],
+          "figures": [
+            "fig_horseshoe_long.png"
+          ]
+        },
+        {
+          "name": "libration",
+          "started": "2026-12-15T01:34:27",
+          "commands": [
+            "libration_plot.py"
+          ],
+          "status": "ok",
+          "seconds": 27,
+          "data_files": [],
+          "figures": [
+            "fig_libration.png"
+          ]
+        },
+        {
+          "name": "lambda_runs",
+          "started": "2026-12-15T01:34:54",
+          "commands": [
+            "lambda_run.py tadpole",
+            "lambda_run.py bigtadpole",
+            "lambda_run.py horseshoe"
+          ],
+          "status": "failed",
+          "failed_command": "lambda_run.py tadpole",
+          "seconds": 0
+        }
+      ]
+    },
+    {
+      "started": "2026-12-15T02:51:26",
+      "environment": {
+        "python": "3.14.2",
+        "implementation": "CPython",
+        "platform": "Linux-6.8.0-1070-azure-x86_64-with-glibc2.39",
+        "machine": "x86_64",
+        "numpy": "2.5.3",
+        "scipy": "1.18.1",
+        "matplotlib": "3.11.2",
+        "git_commit": "9ca1f1fb808c155abea8113da8e86277ec6df1e5",
+        "git_dirty": false
+      },
+      "args": {
+        "list": false,
+        "dry_run": false,
+        "only": null,
+        "skip": null,
+        "from_step": null,
+        "resume": false
+      },
+      "steps": [
+        {
+          "name": "trajectories",
+          "started": "2026-12-15T02:51:26",
+          "commands": [
+            "make_figures.py"
+          ],
+          "status": "ok",
+          "seconds": 48,
+          "data_files": [],
+          "figures": [
+            "fig_trajectories.png",
+            "fig_divergence.png"
+          ]
+        },
+        {
+          "name": "error_scaling",
+          "started": "2026-12-15T02:52:14",
+          "commands": [
+            "error_scaling_run.py tadpole",
+            "error_scaling_run.py chaotic",
+            "fig_error_scaling.py"
+          ],
+          "status": "ok",
+          "seconds": 17,
+          "data_files": [
+            "errscale_chaotic.npz",
+            "errscale_tadpole.npz"
+          ],
+          "figures": [
+            "fig_error_scaling.png"
+          ]
+        },
+        {
+          "name": "horseshoe_long",
+          "started": "2026-12-15T02:52:31",
+          "commands": [
+            "horseshoe_long.py"
+          ],
+          "status": "ok",
+          "seconds": 478,
+          "data_files": [
+            "hslong_A.npz",
+            "hslong_B.npz",
+            "hslong_C.npz",
+            "hslong_D.npz"
+          ],
+          "figures": [
+            "fig_horseshoe_long.png"
+          ]
+        },
+        {
+          "name": "libration",
+          "started": "2026-12-15T03:00:30",
+          "commands": [
+            "libration_plot.py"
+          ],
+          "status": "ok",
+          "seconds": 27,
+          "data_files": [],
+          "figures": [
+            "fig_libration.png"
+          ]
+        },
+        {
+          "name": "lambda_runs",
+          "started": "2026-12-15T03:00:57",
+          "commands": [
+            "lambda_run.py tadpole",
+            "lambda_run.py bigtadpole",
+            "lambda_run.py horseshoe"
+          ],
+          "status": "ok",
+          "seconds": 127,
+          "data_files": [
+            "lam_bigtadpole.npz",
+            "lam_horseshoe.npz",
+            "lam_tadpole.npz"
+          ],
+          "figures": []
+        },
+        {
+          "name": "chaotic_run",
+          "started": "2026-12-15T03:03:04",
+          "commands": [
+            "chaotic_run.py"
+          ],
+          "status": "ok",
+          "seconds": 151,
+          "data_files": [
+            "chaotic_1.07.npz"
+          ],
+          "figures": []
+        },
+        {
+          "name": "divergence",
+          "started": "2026-12-15T03:05:35",
+          "commands": [
+            "divergence_run.py tadpole",
+            "divergence_run.py bigtadpole",
+            "divergence_run.py horseshoe",
+            "divergence_run.py chaotic",
+            "fig_divergence_long.py"
+          ],
+          "status": "ok",
+          "seconds": 340,
+          "data_files": [
+            "div_bigtadpole.npz",
+            "div_chaotic.npz",
+            "div_horseshoe.npz",
+            "div_tadpole.npz"
+          ],
+          "figures": [
+            "fig_divergence_long.png"
+          ]
+        },
+        {
+          "name": "dro",
+          "started": "2026-12-15T03:11:15",
+          "commands": [
+            "dro_run.py 3.00262",
+            "dro_run.py 2.9998",
+            "dro_run.py 2.992",
+            "fig_dro.py"
+          ],
+          "status": "ok",
+          "seconds": 1154,
+          "data_files": [
+            "dro_2.992.npz",
+            "dro_2.9998.npz",
+            "dro_3.00262.npz"
+          ],
+          "figures": [
+            "fig_dro.png"
+          ]
+        },
+        {
+          "name": "dro_lambda",
+          "started": "2026-12-15T03:30:29",
+          "commands": [
+            "dro_lambda.py"
+          ],
+          "status": "ok",
+          "seconds": 445,
+          "data_files": [
+            "dro_lam_2.992.npz",
+            "dro_lam_2.9998.npz",
+            "dro_lam_3.00262.npz"
+          ],
+          "figures": []
+        },
+        {
+          "name": "hill",
+          "started": "2026-12-15T03:37:54",
+          "commands": [
+            "hill_check.py",
+            "hill_scaling.py"
+          ],
+          "status": "ok",
+          "seconds": 32,
+          "data_files": [],
+          "figures": [
+            "fig_hill_check.png",
+            "fig_hill_scaling.png"
+          ]
+        },
+        {
+          "name": "bigtadpole_long",
+          "started": "2026-12-15T03:38:26",
+          "commands": [
+            "bigtadpole_long.py 0",
+            "bigtadpole_long.py 1",
+            "bigtadpole_long.py 2",
+            "bigtadpole_long.py 3",
+            "bigtadpole_long.py 4",
+            "bigtadpole_long.py 5",
+            "bigtadpole_long.py 6",
+            "bigtadpole_long.py 7",
+            "fig_bigtadpole_long.py"
+          ],
+          "status": "ok",
+          "seconds": 598,
+          "data_files": [
+            "bt_seg0.npz",
+            "bt_seg1.npz",
+            "bt_seg2.npz",
+            "bt_seg3.npz",
+            "bt_seg4.npz",
+            "bt_seg5.npz",
+            "bt_seg6.npz",
+            "bt_seg7.npz"
+          ],
+          "figures": [
+            "fig_bigtadpole_long.png"
+          ]
+        },
+        {
+          "name": "bigtadpole_benettin",
+          "started": "2026-12-15T03:48:24",
+          "commands": [
+            "bigtadpole_benettin.py"
+          ],
+          "status": "ok",
+          "seconds": 511,
+          "data_files": [
+            "bt_benettin.npz"
+          ],
+          "figures": []
+        },
+        {
+          "name": "bt_variants",
+          "started": "2026-12-15T03:56:56",
+          "commands": [
+            "bt_benettin_variant.py 1e-13 1e-6 tol13",
+            "bt_benettin_variant.py 1e-12 1e-8 d0e-8",
+            "bt_benettin_variant.py 1e-12 1e-5 d0e-5",
+            "fig_bt_robustness.py"
+          ],
+          "status": "ok",
+          "seconds": 1716,
+          "data_files": [
+            "bt_benettin_d0e-5.npz",
+            "bt_benettin_d0e-8.npz",
+            "bt_benettin_tol13.npz"
+          ],
+          "figures": [
+            "fig_bt_robustness.png"
+          ]
+        },
+        {
+          "name": "bt_diagnose",
+          "started": "2026-12-15T04:25:32",
+          "commands": [
+            "bt_diagnose.py"
+          ],
+          "status": "ok",
+          "seconds": 261,
+          "data_files": [
+            "bt_libration.npy"
+          ],
+          "figures": []
+        },
+        {
+          "name": "lambda_vs_t",
+          "started": "2026-12-15T04:29:53",
+          "commands": [
+            "fig_lambda_vs_t.py"
+          ],
+          "status": "ok",
+          "seconds": 2,
+          "data_files": [],
+          "figures": [
+            "fig_lambda_vs_t.png"
+          ]
+        },
+        {
+          "name": "lyap_maps",
+          "started": "2026-12-15T04:29:55",
+          "commands": [
+            "lyap_map_run.py + +",
+            "lyap_map_run.py + -",
+            "lyap_map_run.py - +",
+            "lyap_map_run.py - -",
+            "lyap_map_run.py + + 2.992",
+            "lyap_map_run.py + - 2.992",
+            "lyap_map_run.py - + 2.992",
+            "lyap_map_run.py - - 2.992",
+            "fig_lyap_map.py",
+            "fig_lyap_compare.py"
+          ],
+          "status": "ok",
+          "seconds": 1972,
+          "data_files": [
+            "lyapmap_+_+.npz",
+            "lyapmap_+_-.npz",
+            "lyapmap_-_+.npz",
+            "lyapmap_-_-.npz",
+            "lyapmap_2.992_+_+.npz",
+            "lyapmap_2.992_+_-.npz",
+            "lyapmap_2.992_-_+.npz",
+            "lyapmap_2.992_-_-.npz"
+          ],
+          "figures": [
+            "fig_lyap_map.png",
+            "fig_lyap_compare.png"
+          ]
+        },
+        {
+          "name": "long_runs",
+          "started": "2026-12-15T05:02:47",
+          "commands": [
+            "long_runs.py 0 28",
+            "merge_longruns.py",
+            "fig_long_runs.py"
+          ],
+          "status": "ok",
+          "seconds": 1550,
+          "data_files": [
+            "longruns_0_28.npy",
+            "longruns_all.npy"
+          ],
+          "figures": [
+            "fig_long_runs.png"
+          ]
+        },
+        {
+          "name": "spot_check",
+          "started": "2026-12-15T05:28:37",
+          "commands": [
+            "spot_check.py"
+          ],
+          "status": "ok",
+          "seconds": 222,
+          "data_files": [
+            "spot_check.npy"
+          ],
+          "figures": []
+        },
+        {
+          "name": "classify",
+          "started": "2026-12-15T05:32:19",
+          "commands": [
+            "classify.py"
+          ],
+          "status": "ok",
+          "seconds": 2,
+          "data_files": [
+            "lyapunov_classification.csv"
+          ],
+          "figures": [
+            "fig_lyapunov_classification.png"
+          ]
+        },
+        {
+          "name": "threshold_mu1",
+          "started": "2026-12-15T05:32:21",
+          "commands": [
+            "threshold_scan.py coarse 0.94 1.10 0.002 3000",
+            "threshold_scan.py fine_out 1.042 1.062 0.0005 10000",
+            "threshold_scan.py fine_in 0.936 0.956 0.0005 10000",
+            "fig_threshold.py"
+          ],
+          "status": "ok",
+          "seconds": 4732,
+          "data_files": [
+            "scan_coarse.npz",
+            "scan_fine_in.npz",
+            "scan_fine_out.npz"
+          ],
+          "figures": [
+            "fig_threshold.png"
+          ]
+        },
+        {
+          "name": "threshold_mu3",
+          "started": "2026-12-15T06:51:13",
+          "commands": [
+            "threshold_scan.py mu3_coarse 0.95 1.05 0.002 6000 3e-4",
+            "threshold_scan.py mu3_fine_out 1.022 1.034 0.0005 18000 3e-4",
+            "threshold_scan.py mu3_fine_in 0.966 0.978 0.0005 18000 3e-4",
+            "threshold_scan.py mu3_onset_out 1.042 1.050 0.0005 18000 3e-4",
+            "threshold_scan.py mu3_onset_in 0.954 0.962 0.0005 18000 3e-4",
+            "fig_threshold_scaling.py"
+          ],
+          "status": "ok",
+          "seconds": 7001,
+          "data_files": [
+            "scan_mu3_coarse.npz",
+            "scan_mu3_fine_in.npz",
+            "scan_mu3_fine_out.npz",
+            "scan_mu3_onset_in.npz",
+            "scan_mu3_onset_out.npz"
+          ],
+          "figures": [
+            "fig_threshold_scaling.png"
+          ]
+        }
+      ],
+      "finished": "2026-12-15T08:47:54"
+    },
+    {
+      "started": "2026-12-16T03:25:36",
+      "environment": {
+        "python": "3.14.2",
+        "implementation": "CPython",
+        "platform": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.39",
+        "machine": "x86_64",
+        "numpy": "2.5.3",
+        "scipy": "1.18.1",
+        "matplotlib": "3.11.2",
+        "git_commit": "9ca1f1fb808c155abea8113da8e86277ec6df1e5",
+        "git_dirty": true
+      },
+      "args": {
+        "list": false,
+        "dry_run": false,
+        "only": "paper_fig_regular_chaotic,paper_fig_chaos_threshold",
+        "skip": null,
+        "from_step": null,
+        "resume": false
+      },
+      "steps": [
+        {
+          "name": "paper_fig_regular_chaotic",
+          "started": "2026-12-16T03:25:36",
+          "commands": [
+            "fig_regular_chaotic.py"
+          ],
+          "status": "ok",
+          "seconds": 23,
+          "data_files": [],
+          "figures": [
+            "fig_regular_chaotic.png",
+            "fig_regular_chaotic.pdf"
+          ]
+        },
+        {
+          "name": "paper_fig_chaos_threshold",
+          "started": "2026-12-16T03:25:59",
+          "commands": [
+            "fig_chaos_threshold.py"
+          ],
+          "status": "ok",
+          "seconds": 4,
+          "data_files": [],
+          "figures": [
+            "fig_chaos_threshold.png",
+            "fig_chaos_threshold.pdf"
+          ]
+        }
+      ],
+      "finished": "2026-12-16T03:26:03"
+    }
+  ]
+}

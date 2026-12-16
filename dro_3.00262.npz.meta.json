@@ -1,0 +1,18 @@
+{
+  "file": "dro_3.00262.npz",
+  "step": "dro",
+  "commands": [
+    "dro_run.py 3.00262",
+    "dro_run.py 2.9998",
+    "dro_run.py 2.992",
+    "fig_dro.py"
+  ],
+  "created": "2026-12-15T03:18:32",
+  "python": "3.14.2",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2",
+  "platform": "Linux-6.8.0-1070-azure-x86_64-with-glibc2.39",
+  "git_commit": "9ca1f1fb808c155abea8113da8e86277ec6df1e5",
+  "git_dirty": false
+}

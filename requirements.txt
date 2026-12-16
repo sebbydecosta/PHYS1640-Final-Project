@@ -1,15 +1,11 @@
-# Pinned versions for reproducing the figures.
-# Python version (not installable via pip): 3.13.18
-#
-# Current environment ("Environment 2", from 2026-12-09 onward):
+# Pinned versions used for the final full run of run_all.py
+# (2026-12-15, git commit 9ca1f1f, GitHub Codespace, Linux x86_64).
+# Python version (not installable via pip): 3.14.2
 numpy==2.5.3
 scipy==1.18.1
 matplotlib==3.11.2
 #
-# Earlier figures were made in "Environment 1": Python 3.12.3, numpy==2.5.4,
-# scipy==1.18.1, matplotlib==3.11.2. Regular-orbit results are identical in both;
-# chaotic-orbit trajectories and exact lambda values differ (see README,
-# "Software versions and reproducibility").
-#
-# Re-pin this file to the environment used for the final full rerun before tagging
-# the release.
+# Development runs before the final rerun used Python 3.12.3 / numpy 2.5.4 and
+# Python 3.13.18 / numpy 2.5.3 (same scipy and matplotlib). Regular-orbit results are
+# identical across these; chaotic-orbit trajectories and exact lambda values differ
+# (see README, "Software versions and reproducibility").

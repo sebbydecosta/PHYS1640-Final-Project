@@ -1,0 +1,19 @@
+{
+  "file": "div_horseshoe.npz",
+  "step": "divergence",
+  "commands": [
+    "divergence_run.py tadpole",
+    "divergence_run.py bigtadpole",
+    "divergence_run.py horseshoe",
+    "divergence_run.py chaotic",
+    "fig_divergence_long.py"
+  ],
+  "created": "2026-12-15T03:08:56",
+  "python": "3.14.2",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2",
+  "platform": "Linux-6.8.0-1070-azure-x86_64-with-glibc2.39",
+  "git_commit": "9ca1f1fb808c155abea8113da8e86277ec6df1e5",
+  "git_dirty": false
+}

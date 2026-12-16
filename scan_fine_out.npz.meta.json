@@ -1,0 +1,18 @@
+{
+  "file": "scan_fine_out.npz",
+  "step": "threshold_mu1",
+  "commands": [
+    "threshold_scan.py coarse 0.94 1.10 0.002 3000",
+    "threshold_scan.py fine_out 1.042 1.062 0.0005 10000",
+    "threshold_scan.py fine_in 0.936 0.956 0.0005 10000",
+    "fig_threshold.py"
+  ],
+  "created": "2026-12-15T06:20:42",
+  "python": "3.14.2",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2",
+  "platform": "Linux-6.8.0-1070-azure-x86_64-with-glibc2.39",
+  "git_commit": "9ca1f1fb808c155abea8113da8e86277ec6df1e5",
+  "git_dirty": false
+}
